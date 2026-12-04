@@ -51,9 +51,11 @@ does with it:
   else. Below 0.88 the program answers with the empty list, because any
   pick in a week with no breakout scores 0.
 - **Short lists in quiet weeks.** Only games with a breakout probability
-  of at least 0.28 are listed, best first, at most 10. In a quiet week
-  that is two or three picks: extra picks inflate the score's
-  denominator, so a short confident list beats a long hopeful one.
+  of at least 0.28 are listed (0.155 for games released at most 4 days
+  ago, whose short-history scores run compressed), best first, at most
+  10. In a quiet week that is two or three picks: extra picks inflate
+  the score's denominator, so a short confident list beats a long
+  hopeful one.
 
 ## Practice results
 

@@ -61,6 +61,7 @@ R_CAP = 0.25        # fastest daily log-growth rate credited
 AGE_CUT = 45        # growth window closes after this many days
 DRIFT_EMPTY = 0.88  # platform drift below this: answer the empty list
 P_MIN = 0.28        # minimum breakout probability for a pick
+P_MIN_YOUNG = 0.155  # lower bar for games with at most 4 days of history
 MAX_PICKS = 10
 BREAKOUT_AT = 100000
 ELIGIBLE_BELOW = 25000
@@ -187,7 +188,8 @@ def rank_snapshot(snapshot):
     scored = []
     for game in eligible:
         p = _score_game(game, bdrift)
-        if p >= P_MIN:
+        bar = P_MIN_YOUNG if int(game.get("days_since_release") or 1) <= 4 else P_MIN
+        if p >= bar:
             scored.append((p, str(game.get("id"))))
     scored.sort(key=lambda item: (-item[0], item[1]))
     return [gid for _, gid in scored[:MAX_PICKS]]
